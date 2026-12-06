@@ -1,0 +1,14 @@
+services:
+  docs-viewer:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      HOST: 0.0.0.0
+      DOCS_ROOT: /repo
+    # รันด้วย uid/gid ของเจ้าของ repo บน VPS เพื่อให้เขียนไฟล์และ commit ได้ (ดู README)
+    user: "${UID:-1000}:${GID:-1000}"
+    volumes:
+      - ..:/repo
+    ports:
+      - "127.0.0.1:3131:3131"   # เปิดเฉพาะ localhost — ให้ Caddy ทำ HTTPS ด้านหน้า

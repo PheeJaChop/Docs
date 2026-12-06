@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>เข้าสู่ระบบ · Docs</title>
+  <script src="/theme.js"></script>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <button class="btn icon ghost login-theme" id="theme-btn" type="button" aria-label="สลับธีมสว่าง/มืด">◐</button>
+  <div class="login-wrap">
+    <form class="login-card" id="login-form" autocomplete="on">
+      <h1>Docs</h1>
+      <p>เอกสารโปรเจกต์ News-as-Lead — กรุณาเข้าสู่ระบบ</p>
+      <div class="field">
+        <label for="username">ชื่อผู้ใช้</label>
+        <input id="username" name="username" autocomplete="username" required autofocus>
+      </div>
+      <div class="field">
+        <label for="password">รหัสผ่าน</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required>
+      </div>
+      <button class="btn primary" type="submit" id="submit">เข้าสู่ระบบ</button>
+      <div class="error" id="error" role="alert"></div>
+    </form>
+  </div>
+  <script src="/login.js"></script>
+</body>
+</html>

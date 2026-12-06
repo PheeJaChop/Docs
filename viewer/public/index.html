@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Docs</title>
+  <script src="/theme.js"></script>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <button class="btn icon ghost" id="menu-btn" type="button" aria-label="เปิดรายการไฟล์">☰</button>
+    <span class="brand">Docs</span>
+    <span class="crumb" id="crumb"></span>
+    <span class="status" id="status" aria-live="polite"></span>
+    <div class="actions">
+      <button class="btn" id="edit-btn" type="button" aria-label="แก้ไขไฟล์นี้" disabled>✎ <span class="label">แก้ไข</span></button>
+      <button class="btn primary" id="save-btn" type="button" aria-label="บันทึก (Ctrl+S)" hidden>💾 <span class="label">บันทึก</span></button>
+      <button class="btn" id="done-btn" type="button" aria-label="กลับไปโหมดอ่าน (Esc)" hidden>✕ <span class="label">เสร็จ</span></button>
+      <button class="btn" id="git-btn" type="button" aria-label="ประวัติ git">⎇ <span class="label">ประวัติ</span></button>
+      <button class="btn icon ghost" id="theme-btn" type="button" aria-label="สลับธีมสว่าง/มืด">◐</button>
+      <button class="btn icon ghost" id="logout-btn" type="button" aria-label="ออกจากระบบ">⎋</button>
+    </div>
+  </header>
+
+  <div class="layout" id="layout">
+    <aside id="sidebar" aria-label="รายการไฟล์">
+      <div class="side-head">
+        <strong>ไฟล์</strong>
+        <button class="btn" id="new-btn" type="button">＋ ไฟล์ใหม่</button>
+      </div>
+      <nav id="tree"></nav>
+    </aside>
+
+    <main>
+      <article class="md" id="view"><div class="empty">กำลังโหลด…</div></article>
+      <div class="edit-tabs" id="edit-tabs" hidden>
+        <button class="btn" type="button" data-tab="edit" aria-pressed="true">แก้ไข</button>
+        <button class="btn" type="button" data-tab="preview" aria-pressed="false">ตัวอย่าง</button>
+      </div>
+      <section id="editor" data-tab="edit" hidden>
+        <textarea id="source" spellcheck="false" aria-label="เนื้อหา markdown"></textarea>
+        <div class="preview md" id="preview" aria-label="ตัวอย่าง"></div>
+      </section>
+    </main>
+
+    <nav id="toc" aria-label="สารบัญ"></nav>
+  </div>
+
+  <dialog id="new-dialog">
+    <form method="dialog" id="new-form">
+      <div class="dlg-head"><h2>สร้างไฟล์ใหม่</h2></div>
+      <div class="dlg-body">
+        <div class="field">
+          <label for="new-name">ชื่อไฟล์ (อยู่ใน docs/)</label>
+          <input id="new-name" placeholder="เช่น meeting/2026-12-10.md" required>
+          <div class="hint">ใช้ได้เฉพาะ ก-ฮ a-z 0-9 . _ - / และต้องลงท้าย .md</div>
+          <div class="error" id="new-error" role="alert"></div>
+        </div>
+      </div>
+      <div class="dlg-foot">
+        <button class="btn" type="button" id="new-cancel">ยกเลิก</button>
+        <button class="btn primary" type="submit">สร้าง</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="git-dialog" class="wide">
+    <div class="dlg-head">
+      <h2>ประวัติ git</h2>
+      <label class="toggle"><input type="checkbox" id="git-file-only"> เฉพาะไฟล์นี้</label>
+      <button class="btn icon ghost" type="button" id="git-close" aria-label="ปิด">✕</button>
+    </div>
+    <div class="git-body" id="git-body"></div>
+  </dialog>
+
+  <div id="toast" role="status" hidden></div>
+
+  <script src="/vendor/marked.js"></script>
+  <script src="/vendor/purify.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

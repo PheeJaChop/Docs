@@ -1,0 +1,20 @@
+{
+  "name": "docs-viewer",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Read/edit markdown docs with single-user login and git history graph",
+  "scripts": {
+    "start": "node server.js",
+    "hash": "node hash-password.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.29.0",
+    "dompurify": "3.2.6",
+    "marked": "15.0.12",
+    "zod": "3.25.76"
+  }
+}
