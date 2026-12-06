@@ -11,4 +11,13 @@ services:
     volumes:
       - ..:/repo
     ports:
-      - "127.0.0.1:3131:3131"   # เปิดเฉพาะ localhost — ให้ Caddy ทำ HTTPS ด้านหน้า
+      - "127.0.0.1:3131:3131"   # เปิดเฉพาะ localhost (ไว้ใช้ SSH tunnel) — คนนอกเข้าผ่าน Caddy เท่านั้น
+    networks:
+      default:
+      proxy:
+        aliases: [viewer]       # Caddy เรียกด้วย viewer:3131
+
+networks:
+  proxy:
+    external: true
+    name: nio-perov-net         # network เดียวกับ container Caddy
