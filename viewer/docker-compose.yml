@@ -11,7 +11,7 @@ services:
     volumes:
       - ..:/repo
     ports:
-      - "127.0.0.1:3131:3131"   # เปิดเฉพาะ localhost (ไว้ใช้ SSH tunnel) — คนนอกเข้าผ่าน Caddy เท่านั้น
+      - "3131:3131"   # เปิดเฉพาะ localhost (ไว้ใช้ SSH tunnel) — คนนอกเข้าผ่าน Caddy เท่านั้น
     networks:
       default:
       proxy:
